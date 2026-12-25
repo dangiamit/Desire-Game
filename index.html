@@ -621,8 +621,8 @@
             Payment done? Activation Code yahan paste karke subscription activate karein:
           </label>
           <div class="flex gap-2">
-            <input id="proCodeInput" type="text" placeholder="Paste Activation Code (DGP-...)"
-              class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold uppercase text-white placeholder-rose-200/35 focus:outline-none focus:border-amber-400" />
+            <input id="proCodeInput" type="text" placeholder="Paste Short Code (e.g. DGM-270124-4337-XX)"
+              class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-mono font-bold text-white placeholder-rose-200/35 focus:outline-none focus:border-amber-400" />
             <button id="verifyProCodeBtn" type="button"
               class="px-4 py-2.5 rounded-xl bg-amber-500/30 hover:bg-amber-500/45 border border-amber-400/50 text-xs font-extrabold text-amber-100 transition shrink-0">
               Activate
@@ -1627,9 +1627,35 @@
       return new TextDecoder().decode(bytes);
     }
 
+    function computeShortCodeChecksum2(prefix, yymmdd, pin4) {
+      const str = prefix + '-' + yymmdd + '-' + pin4 + '-' + CODE_SECRET_SALT;
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      const alpha = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+      return alpha[(h >>> 0) % alpha.length] + alpha[((h >>> 8) >>> 0) % alpha.length];
+    }
+
     function validateUniqueUnlockCode(rawCode) {
-      const trimmed = (rawCode || '').trim();
-      // Format 0 (Admin Member Pass Key): DGP-<b64url>-<CHK4>
+      // Strip all accidental spaces/newlines from WhatsApp copy-paste
+      const trimmed = (rawCode || '').replace(/\s+/g, '');
+      const upper = trimmed.toUpperCase();
+
+      // Format A (NEW Short All-Caps Code): DGD/DGP/DGM-YYMMDD-PIN4-CC (only 18 chars!)
+      const sm = upper.match(/^(DGD|DGP|DGM)-([0-9]{6})-([0-9]{4})-([23456789A-HJ-NP-Z]{2})$/);
+      if (sm) {
+        const [, prefix, yymmdd, pin4, chk] = sm;
+        if (computeShortCodeChecksum2(prefix, yymmdd, pin4) !== chk) return null;
+        const expMs = parseExpiryYYMMDD(yymmdd);
+        if (!expMs) return null;
+        if (Date.now() > expMs) return { expired: true, code: upper };
+        const tier = prefix === 'DGM' ? 'premium' : (prefix === 'DGP' ? 'plus' : 'demo');
+        return { tier, code: upper, expiresAt: expMs, autoPin: pin4 };
+      }
+
+      // Format B (Legacy Admin Member Pass Key): DGP-<b64url>-<CHK4>
       const pm = trimmed.match(/^DGP-([A-Za-z0-9_-]+)-([23456789A-HJ-NP-Z]{4})$/i);
       if (pm) {
         const payloadB64 = pm[1];
@@ -1650,26 +1676,27 @@
           return null;
         }
       }
-      const clean = (rawCode || '').trim().toUpperCase();
-      // Format 1 (Date-locked): VSD/VSP/VSM-YYMMDD-XXXX-CC
-      const dm = clean.match(/^(VSD|VSP|VSM)-([0-9]{6})-([23456789A-HJ-NP-Z]{4})-([23456789A-HJ-NP-Z]{2})$/);
+
+      // Format C (Legacy Date-locked): VSD/VSP/VSM-YYMMDD-XXXX-CC
+      const dm = upper.match(/^(VSD|VSP|VSM)-([0-9]{6})-([23456789A-HJ-NP-Z]{4})-([23456789A-HJ-NP-Z]{2})$/);
       if (dm) {
         const [, prefix, yymmdd, body, chk] = dm;
         if (computeCodeChecksum(prefix, yymmdd + '-' + body) !== chk) return null;
         const expMs = parseExpiryYYMMDD(yymmdd);
         if (!expMs) return null;
-        if (Date.now() > expMs) return { expired: true, code: clean };
+        if (Date.now() > expMs) return { expired: true, code: upper };
         const tier = prefix === 'VSM' ? 'premium' : (prefix === 'VSP' ? 'plus' : 'demo');
-        return { tier, code: clean, expiresAt: expMs };
+        return { tier, code: upper, expiresAt: expMs };
       }
-      // Format 2 (Legacy): VSD/VSP/VSM-XXXX-CC
-      const m = clean.match(/^(VSD|VSP|VSM)-([23456789A-HJ-NP-Z]{4})-([23456789A-HJ-NP-Z]{2})$/);
+
+      // Format D (Legacy): VSD/VSP/VSM-XXXX-CC
+      const m = upper.match(/^(VSD|VSP|VSM)-([23456789A-HJ-NP-Z]{4})-([23456789A-HJ-NP-Z]{2})$/);
       if (!m) return null;
       const [, prefix, body, chk] = m;
       if (computeCodeChecksum(prefix, body) !== chk) return null;
       const tier = prefix === 'VSM' ? 'premium' : (prefix === 'VSP' ? 'plus' : 'demo');
       const days = tier === 'demo' ? DEMO_DAYS : SUBSCRIPTION_DAYS;
-      return { tier, code: clean, expiresAt: Date.now() + days * 24 * 60 * 60 * 1000 };
+      return { tier, code: upper, expiresAt: Date.now() + days * 24 * 60 * 60 * 1000 };
     }
 
     function generateSecretUsername(tier) {
@@ -3416,6 +3443,10 @@
 
         // Sync current state into registry just in case
         syncCurrentAccountToRegistry();
+        // Smart fallback: if someone pasted an Activation Code into Login ID box, activate it seamlessly!
+        if (/^(DGD|DGP|DGM|VSD|VSP|VSM)-/i.test(enteredId)) {
+          if (window.activateDesireCode && window.activateDesireCode(document.getElementById('loginAccountIdInput').value)) return;
+        }
         const acc = state.savedAccounts[enteredId];
 
         if (!acc) {
@@ -3510,27 +3541,23 @@
         document.getElementById('proModal').classList.add('hidden');
       });
 
-      document.getElementById('verifyProCodeBtn').addEventListener('click', () => {
-        const raw = document.getElementById('proCodeInput').value;
+      window.activateDesireCode = function(raw, optName, optId) {
         const result = validateUniqueUnlockCode(raw);
         if (!result) {
           playBuzzerTone();
-          showToast(state.lang === 'hi' ? 'Invalid code! Sahi Activation Code daalein (DGP-...)' : 'Invalid activation code. Check your WhatsApp/Email receipt.');
-          return;
+          showToast(state.lang === 'hi' ? 'Invalid code! Sahi Activation Code daalein (e.g. DGM-270124-4337-XX)' : 'Invalid activation code. Check your WhatsApp receipt.');
+          return false;
         }
         if (result.expired) {
           playBuzzerTone();
           showToast(state.lang === 'hi' ? 'Yeh code expire ho chuka hai! Naya subscription lein.' : 'This activation code has expired! Please renew.');
-          return;
-        }
-        if (state.usedCodes.includes(result.code)) {
-          playBuzzerTone();
-          showToast(state.lang === 'hi' ? 'Yeh code pehle hi activate ho chuka hai! Login button se Account ID & PIN daalein.' : 'Already activated! Use the Login button with your Account ID & PIN.');
-          return;
+          return false;
         }
 
-        const username = (result.loginId || state.secretUsername || generateSecretUsername(result.tier)).toUpperCase();
-        const mName = result.memberName || state.memberName || 'Member';
+        const mName = (optName || result.memberName || state.memberName || 'Member').trim();
+        const defaultId = 'DG-' + (mName.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 6) || 'VIP') + '-' + (result.autoPin ? result.autoPin.slice(-3) : Math.floor(100 + Math.random() * 900));
+        const username = (optId || result.loginId || state.secretUsername || defaultId).trim().toUpperCase();
+
         state.memberName = mName;
         state.secretUsername = username;
 
@@ -3552,7 +3579,9 @@
           state.planTier = result.tier;
           state.subscriptionExpiresAt = result.expiresAt;
           state.secretPin = result.autoPin;
-          state.memberPassword = '';
+          // Preserve existing custom password if re-activating same account
+          const existingAcc = state.savedAccounts[username];
+          state.memberPassword = (existingAcc && existingAcc.password) ? existingAcc.password : '';
           state.sessionUnlocked = true;
           if (!state.usedCodes.includes(result.code)) state.usedCodes.push(result.code);
           state.pendingTier = null;
@@ -3586,6 +3615,12 @@
         document.getElementById('proCodeInput').value = '';
         playRevealChime();
         if (window.lucide) window.lucide.createIcons();
+        return true;
+      };
+
+      document.getElementById('verifyProCodeBtn').addEventListener('click', () => {
+        const raw = document.getElementById('proCodeInput').value;
+        window.activateDesireCode(raw);
       });
 
       document.getElementById('copyUsernameBtn').addEventListener('click', () => {
@@ -3690,7 +3725,24 @@
       renderTimer();
       updateProgressAndBadges();
       const justExpired = checkSubscriptionExpiry(false);
-      if (!state.ageConfirmed) {
+      // 1-Tap Magic Activation Link support (?act=DGM-270124-4337-XX&n=Rahul&id=DG-RAHUL-438)
+      let activatedViaLink = false;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const actCode = params.get('act');
+        if (actCode && window.activateDesireCode) {
+          const ok = window.activateDesireCode(actCode, params.get('n') || '', params.get('id') || '');
+          if (ok) {
+            activatedViaLink = true;
+            state.ageConfirmed = true;
+            persistState();
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState({}, document.title, window.location.pathname);
+            }
+          }
+        }
+      } catch (e) {}
+      if (!activatedViaLink && !state.ageConfirmed) {
         document.getElementById('ageGateModal').classList.remove('hidden');
       } else if (justExpired) {
         openProModal(state.lang === 'hi'

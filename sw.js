@@ -1,4 +1,4 @@
-const CACHE_NAME = 'desire-game-v15';
+const CACHE_NAME = 'desire-game-v16';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
