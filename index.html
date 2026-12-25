@@ -80,14 +80,19 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="openProModalBtn" type="button" title="Unlock Desire Game Pro"
-            class="px-2.5 py-2 rounded-xl bg-gradient-to-r from-amber-500/25 to-rose-500/25 hover:from-amber-500/35 hover:to-rose-500/35 border border-amber-400/40 text-xs font-extrabold text-amber-200 transition flex items-center gap-1 whitespace-nowrap">
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="openProModalBtn" type="button" title="View Subscription Plans"
+            class="px-2 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/25 to-rose-500/25 hover:from-amber-500/35 hover:to-rose-500/35 border border-amber-400/40 text-[11px] font-extrabold text-amber-200 transition flex items-center gap-1 whitespace-nowrap">
             <i data-lucide="crown" class="w-3.5 h-3.5 shrink-0"></i>
-            <span id="proHeaderLabel">PRO</span>
+            <span id="proHeaderLabel">Plans</span>
+          </button>
+          <button id="openLoginModalBtn" type="button" title="Member Login"
+            class="px-2 py-1.5 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 border border-fuchsia-400/40 text-[11px] font-extrabold text-fuchsia-100 transition flex items-center gap-1 whitespace-nowrap max-w-[96px]">
+            <i data-lucide="key-round" class="w-3.5 h-3.5 shrink-0"></i>
+            <span id="loginHeaderLabel" class="truncate">Login</span>
           </button>
           <button id="langToggleBtn" type="button" title="Switch English / Hinglish"
-            class="px-2.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 text-xs font-bold text-rose-100 transition whitespace-nowrap">
+            class="px-2 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 text-[11px] font-bold text-rose-100 transition whitespace-nowrap">
             Hinglish
           </button>
         </div>
@@ -185,7 +190,7 @@
     </section>
 
     <!-- Mood Filter Pills -->
-    <nav aria-label="Mood filter" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3.5">
+    <nav aria-label="Mood filter" class="flex flex-wrap items-center gap-1.5 pb-1 mb-3.5">
       <button type="button" data-filter="all" class="filter-chip chip-active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-white/10 transition">
         All
       </button>
@@ -225,12 +230,6 @@
           </div>
 
           <div class="flex items-center gap-1.5">
-            <button id="uploadPhotoBtn" type="button" title="Attach your own photo to this card"
-              class="hidden px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-rose-200 transition flex items-center gap-1">
-              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-              <span id="uploadPhotoLabel">Add Photo</span>
-            </button>
-            <input id="cardPhotoInput" type="file" accept="image/*" class="hidden" />
             <button id="favCardBtn" type="button" aria-label="Save to favorites"
               class="p-2 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/10 text-rose-200/80 transition">
               <i data-lucide="heart" class="w-4 h-4"></i>
@@ -248,14 +247,7 @@
             </div>
           </div>
 
-          <!-- User Custom Local Photo Preview -->
-          <div id="customPhotoWrap" class="hidden w-full relative bg-black/40">
-            <img id="customPhotoImg" src="" alt="Custom card reference" class="w-full max-h-56 object-contain mx-auto" />
-            <button id="removePhotoBtn" type="button" aria-label="Remove custom photo" title="Remove photo"
-              class="absolute top-2 right-2 p-1.5 rounded-full bg-black/70 hover:bg-rose-600 text-white border border-white/20 transition">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
+
         </div>
 
         <!-- Title & Description -->
@@ -372,6 +364,60 @@
     </main>
   </div>
 
+
+  <!-- Owner-Only Playlist Music Modal -->
+  <div id="musicModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[88vh] overflow-y-auto space-y-4 border-fuchsia-400/35">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-fuchsia-500/25 border border-fuchsia-400/40 text-fuchsia-200 flex items-center justify-center">
+            <i data-lucide="music" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white leading-tight">Desire Playlist</h3>
+            <p id="musicNowPlaying" class="text-[11px] text-rose-200/75 font-medium truncate max-w-[220px]">Not playing</p>
+          </div>
+        </div>
+        <button id="closeMusicModalBtn" type="button" aria-label="Close" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-rose-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Playback & Volume Controls -->
+      <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button id="musicPrevBtn" type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-rose-100" title="Previous">
+              <i data-lucide="skip-back" class="w-4 h-4"></i>
+            </button>
+            <button id="musicPlayPauseBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-500/35 hover:bg-rose-500/45 border border-rose-400/45 text-xs font-extrabold text-white flex items-center gap-1.5">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span id="musicPlayPauseLabel">Play</span>
+            </button>
+            <button id="musicNextBtn" type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-rose-100" title="Next">
+              <i data-lucide="skip-forward" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <button id="musicStopBtn" type="button" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-xs font-bold text-rose-200">Stop</button>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-rose-200/75">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5 shrink-0"></i>
+          <input id="musicVolumeSlider" type="range" min="0" max="100" value="70" class="w-full accent-rose-500" />
+          <span id="musicVolPct" class="text-[11px] font-bold w-8 text-right">70%</span>
+        </div>
+      </div>
+
+      <!-- Curated Songs List (Owner-Controlled Only) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-rose-200/70">Select Your Song (8 Tracks)</span>
+        </div>
+        <div id="ownerSongsList" class="space-y-1.5 max-h-64 overflow-y-auto pr-0.5"></div>
+      </div>
+      <audio id="localAudioPlayer" preload="none" class="hidden"></audio>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
     <div id="toastText" class="px-4 py-2.5 rounded-full bg-rose-950/95 border border-rose-400/40 text-rose-100 text-xs font-semibold shadow-xl"></div>
@@ -448,12 +494,6 @@
           <label for="customTwist" class="block text-xs font-semibold text-rose-200/80 mb-1">Optional Mood Twist</label>
           <input id="customTwist" type="text" maxlength="100" placeholder="e.g., First minute bilkul slow rakho"
             class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-rose-200/35 focus:outline-none focus:border-rose-400" />
-        </div>
-
-        <div>
-          <label for="customPhotoInput" class="block text-xs font-semibold text-rose-200/80 mb-1">Optional Local Photo (Stays on your device)</label>
-          <input id="customPhotoInput" type="file" accept="image/*"
-            class="w-full text-xs text-rose-200/80 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-rose-500/25 file:text-rose-100 hover:file:bg-rose-500/35 cursor-pointer" />
         </div>
 
         <button type="submit" class="spin-btn w-full py-3 rounded-xl text-sm font-bold text-white mt-1">
@@ -565,7 +605,7 @@
           <ul class="space-y-1 text-xs text-rose-100/90">
             <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i> All 24 Positions (+ Adventurous Deck)</li>
             <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i> Date Night Journey &amp; Reward Bonus Wheel</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i> Custom Cards, Photo Upload &amp; Shareable Export</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i> Custom Cards &amp; Shareable Backup Export</li>
             <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i> Secret Unique Username + PIN Privacy Lock</li>
           </ul>
           <a id="premiumPayLink" href="https://superprofile.bio/vp/6b2c10e370c24c000788c150" target="_blank" rel="noopener noreferrer"
@@ -575,19 +615,14 @@
           </a>
         </div>
 
-        <!-- Redeem Unique Unlock Code -->
-        <div class="pt-2 border-t border-white/10 space-y-2">
-          <label for="proCodeInput" class="block text-[11px] font-semibold text-rose-200/85">
-            Payment done? Enter your unique Unlock Code (e.g. VSP-XXXX-XX or VSM-XXXX-XX):
-          </label>
-          <div class="flex gap-2">
-            <input id="proCodeInput" type="text" placeholder="VSD / VSP / VSM code"
-              class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold uppercase text-white placeholder-rose-200/35 focus:outline-none focus:border-amber-400" />
-            <button id="verifyProCodeBtn" type="button"
-              class="px-4 py-2.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/45 text-xs font-extrabold text-amber-100 transition">
-              Verify
-            </button>
-          </div>
+        <!-- Switch to Dedicated Member Login -->
+        <div class="pt-2.5 border-t border-white/10 text-center space-y-2">
+          <p class="text-[11px] text-rose-200/75">Payment ho gaya hai aur Activation Code mil gaya hai?</p>
+          <button id="goToLoginFromPlansBtn" type="button"
+            class="w-full py-2.5 px-4 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 border border-fuchsia-400/45 text-xs font-extrabold text-fuchsia-100 flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+            <span>Already Subscribed? Open Member Login →</span>
+          </button>
         </div>
       </div>
 
@@ -602,14 +637,24 @@
           <p class="text-xs text-rose-200/75 mt-1">Yeh aapka unique secret username hai. Ise save rakhein aur unlock karne ke liye apna 4-digit PIN set karein.</p>
         </div>
 
-        <div class="rounded-2xl bg-white/[0.05] border border-rose-300/25 p-3.5 flex items-center justify-between gap-2">
-          <div class="text-left">
-            <div class="text-[10px] uppercase tracking-wider text-rose-200/60 font-bold">Secret Username</div>
-            <div id="generatedUsernameText" class="text-base font-extrabold text-amber-200 tracking-wide">VELVET_0000</div>
+        <div class="rounded-2xl bg-white/[0.05] border border-rose-300/25 p-3.5 space-y-2 text-left">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-rose-200/65">Member Name:</span>
+            <strong id="generatedNameText" class="text-white text-sm">Member</strong>
           </div>
-          <button id="copyUsernameBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white flex items-center gap-1">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
-          </button>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-rose-200/60 font-bold">Login ID</div>
+              <div id="generatedUsernameText" class="text-base font-mono font-extrabold text-amber-200 tracking-wide">DG-VIP-000</div>
+            </div>
+            <button id="copyUsernameBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+            </button>
+          </div>
+          <div id="autoPinInfoRow" class="hidden pt-1 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-rose-200/65">Your Auto-Generated PIN:</span>
+            <strong id="generatedPinText" class="text-emerald-300 font-mono text-base tracking-widest">0000</strong>
+          </div>
         </div>
 
         <form id="pinSetupForm" class="space-y-3 text-left">
@@ -626,6 +671,51 @@
     </div>
   </div>
 
+  <!-- Dedicated Member Login Modal (Separate from Subscription Plans) -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto space-y-4 border-fuchsia-400/40">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-fuchsia-500/25 border border-fuchsia-400/45 text-fuchsia-200 flex items-center justify-center">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white leading-tight">Member Login</h3>
+            <p class="text-[11px] text-rose-200/75 font-medium">Activate your Pass Key or Sign in</p>
+          </div>
+        </div>
+        <button id="closeLoginModalBtn" type="button" aria-label="Close" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-rose-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Activation Code Entry -->
+      <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-3">
+        <div>
+          <div class="text-xs font-extrabold text-white">Enter Activation Code</div>
+          <p class="text-[11px] text-rose-200/70 mt-0.5">Payment ke baad WhatsApp/Email par mila hua unique Activation Code (`DGP-...`) yahan paste karein. Ek baar login karne ke baad aapka Name, Login ID aur PIN save ho jayega.</p>
+        </div>
+        <div class="flex gap-2">
+          <input id="proCodeInput" type="text" placeholder="Paste Activation Code (DGP-...)"
+            class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold uppercase text-white placeholder-rose-200/35 focus:outline-none focus:border-fuchsia-400" />
+          <button id="verifyProCodeBtn" type="button"
+            class="px-4 py-2.5 rounded-xl bg-fuchsia-500/30 hover:bg-fuchsia-500/45 border border-fuchsia-400/50 text-xs font-extrabold text-white transition shrink-0">
+            Login
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-1 text-center space-y-2">
+        <p class="text-[11px] text-rose-200/65">Abhi tak subscription nahi liya?</p>
+        <button id="goToPlansFromLoginBtn" type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-xs font-extrabold text-amber-200 flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+          <span>View Subscription Plans (₹10 / ₹49 / ₹99) →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Subscriber Secret PIN Unlock Screen -->
   <div id="pinLockModal" class="hidden fixed inset-0 z-50 bg-[#0b060d]/95 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-sm rounded-3xl p-6 text-center space-y-4 border-amber-400/35">
@@ -634,16 +724,19 @@
       </div>
       <div>
         <span id="lockTierTag" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 text-[10px] font-extrabold uppercase">MEMBER</span>
-        <h3 class="text-lg font-extrabold text-white mt-1.5">Welcome Back</h3>
-        <p class="text-xs text-rose-200/75 mt-0.5">Secret ID: <strong id="lockUsernameDisplay" class="text-amber-200"></strong></p>
+        <h3 id="lockNameDisplay" class="text-lg font-extrabold text-white mt-1.5">Welcome Back</h3>
+        <p class="text-xs text-rose-200/75 mt-0.5">Login ID: <strong id="lockUsernameDisplay" class="text-amber-200 font-mono"></strong></p>
       </div>
       <form id="pinUnlockForm" class="space-y-3">
-        <input id="unlockPinInput" type="password" inputmode="numeric" maxlength="4" required placeholder="Enter 4-digit PIN"
+        <input id="unlockPinInput" type="password" inputmode="numeric" maxlength="4" required placeholder="Enter your 4-digit PIN"
           class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-center text-xl font-extrabold tracking-[0.5em] text-white placeholder:tracking-normal placeholder:text-xs placeholder-rose-200/35 focus:outline-none focus:border-amber-400" />
         <button type="submit" class="spin-btn w-full py-3 rounded-2xl text-sm font-extrabold text-white">
-          Unlock My Account
+          Login to Desire Game
         </button>
       </form>
+      <button id="switchAccountBtn" type="button" class="text-[11px] text-rose-200/60 hover:text-rose-200 underline">
+        New Code / Switch Account
+      </button>
     </div>
   </div>
 
@@ -658,13 +751,15 @@
       </div>
       <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-2 text-left text-xs">
         <div class="flex justify-between"><span class="text-rose-200/65">Plan:</span><strong id="memberPlanText" class="text-amber-300 uppercase">PREMIUM</strong></div>
-        <div class="flex justify-between"><span class="text-rose-200/65">Secret Username:</span><strong id="memberUserText" class="text-white"></strong></div>
+        <div class="flex justify-between"><span class="text-rose-200/65">Name:</span><strong id="memberNameText" class="text-white"></strong></div>
+        <div class="flex justify-between"><span class="text-rose-200/65">Login ID:</span><strong id="memberUserText" class="text-amber-200 font-mono"></strong></div>
         <div class="flex justify-between"><span class="text-rose-200/65">Valid Till:</span><strong id="memberExpiryText" class="text-rose-200">30 days</strong></div>
         <div class="flex justify-between"><span class="text-rose-200/65">PIN Protection:</span><strong class="text-emerald-300">Active</strong></div>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <button id="upgradeFromPlusBtn" type="button" class="hidden py-2.5 rounded-xl bg-amber-500/25 border border-amber-400/40 text-xs font-bold text-amber-100">Upgrade to ₹99</button>
+        <button id="upgradeFromPlusBtn" type="button" class="hidden py-2.5 rounded-xl bg-amber-500/25 border border-amber-400/40 text-xs font-bold text-amber-100">Upgrade Plan</button>
         <button id="lockNowBtn" type="button" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white col-span-2">Lock App Now</button>
+        <button id="switchFromMemberInfoBtn" type="button" class="py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-rose-200/80 col-span-2">New Code / Switch Account</button>
       </div>
     </div>
   </div>
@@ -1494,7 +1589,52 @@
       return new Date(2000 + yy, mm - 1, dd, 23, 59, 59, 999).getTime();
     }
 
+    function computePassChecksum4(payloadStr) {
+      const str = 'DGP-' + payloadStr + '-' + CODE_SECRET_SALT;
+      let h1 = 2166136261, h2 = 33554467;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch; h1 = Math.imul(h1, 16777619);
+        h2 ^= (ch + i); h2 = Math.imul(h2, 2246822519);
+      }
+      const alpha = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+      return alpha[(h1 >>> 0) % alpha.length]
+           + alpha[((h1 >>> 8) >>> 0) % alpha.length]
+           + alpha[(h2 >>> 0) % alpha.length]
+           + alpha[((h2 >>> 8) >>> 0) % alpha.length];
+    }
+
+    function decodeBase64UrlUtf8(b64u) {
+      let b64 = b64u.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
     function validateUniqueUnlockCode(rawCode) {
+      const trimmed = (rawCode || '').trim();
+      // Format 0 (Admin Member Pass Key): DGP-<b64url>-<CHK4>
+      const pm = trimmed.match(/^DGP-([A-Za-z0-9_-]+)-([23456789A-HJ-NP-Z]{4})$/i);
+      if (pm) {
+        const payloadB64 = pm[1];
+        const chk = pm[2].toUpperCase();
+        if (computePassChecksum4(payloadB64) !== chk) return null;
+        try {
+          const decoded = decodeBase64UrlUtf8(payloadB64);
+          const parts = decoded.split('|');
+          if (parts.length < 5) return null;
+          const [tCode, yymmdd, pin, loginId, ...nameRest] = parts;
+          const memberName = nameRest.join('|').trim() || 'Member';
+          const expMs = parseExpiryYYMMDD(yymmdd);
+          if (!expMs) return null;
+          if (Date.now() > expMs) return { expired: true, code: trimmed };
+          const tier = tCode === 'M' ? 'premium' : (tCode === 'P' ? 'plus' : 'demo');
+          return { tier, code: trimmed, expiresAt: expMs, memberName, loginId, autoPin: pin };
+        } catch (e) {
+          return null;
+        }
+      }
       const clean = (rawCode || '').trim().toUpperCase();
       // Format 1 (Date-locked): VSD/VSP/VSM-YYMMDD-XXXX-CC
       const dm = clean.match(/^(VSD|VSP|VSM)-([0-9]{6})-([23456789A-HJ-NP-Z]{4})-([23456789A-HJ-NP-Z]{2})$/);
@@ -1593,6 +1733,7 @@
       planTier: 'free', // 'free' | 'plus' | 'premium'
       subscriptionExpiresAt: null,
       freeSpinsUsed: 0,
+      memberName: '',
       secretUsername: '',
       secretPin: '',
       usedCodes: [],
@@ -1640,6 +1781,7 @@
       if (['free', 'demo', 'plus', 'premium'].includes(parsed.planTier)) state.planTier = parsed.planTier;
       if (typeof parsed.subscriptionExpiresAt === 'number') state.subscriptionExpiresAt = parsed.subscriptionExpiresAt;
       if (typeof parsed.freeSpinsUsed === 'number') state.freeSpinsUsed = parsed.freeSpinsUsed;
+      if (typeof parsed.memberName === 'string') state.memberName = parsed.memberName;
       if (typeof parsed.secretUsername === 'string') state.secretUsername = parsed.secretUsername;
       if (typeof parsed.secretPin === 'string') state.secretPin = parsed.secretPin;
       if (Array.isArray(parsed.usedCodes)) state.usedCodes = parsed.usedCodes;
@@ -1667,6 +1809,7 @@
         planTier: state.planTier,
         subscriptionExpiresAt: state.subscriptionExpiresAt,
         freeSpinsUsed: state.freeSpinsUsed,
+        memberName: state.memberName,
         secretUsername: state.secretUsername,
         secretPin: state.secretPin,
         usedCodes: state.usedCodes,
@@ -1693,19 +1836,9 @@
 
     function persistState() {
       try {
-        const defaultIds = new Set(DEFAULT_POSITIONS.map(p => p.id));
-        const customPositions = state.positions.filter(p => !defaultIds.has(p.id));
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          customPositions,
-          favoriteIds: state.favoriteIds,
-          playedIds: state.playedIds,
-          historyIds: state.historyIds.slice(0, 30),
-          customPhotos: state.customPhotos,
-          lang: state.lang,
-          soundOn: state.soundOn
-        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(getSerializablePayload()));
       } catch (e) {
-        showToast('Storage full — try removing an old photo.');
+        console.warn('Storage save error', e);
       }
     }
 
@@ -1862,6 +1995,155 @@
       updateProgressAndBadges();
     }
 
+
+    // === OWNER-ONLY PLAYLIST CONTROLLER ===
+    // Only the site owner can edit this list & upload matching MP3 files to the /songs folder in GitHub.
+    const OWNER_SONGS = [
+      { title: 'Maahi', file: './songs/Maahi.mp3' },
+      { title: 'Dil Ibaadat (From Tum Mile)', file: './songs/Dil Ibaadat (From Tum Mile).mp3' },
+      { title: 'Deewana Kar Raha Hai', file: './songs/Deewana Kar Raha Hai.mp3' },
+      { title: 'Tu Hi Haqeeqat', file: './songs/Tu Hi Haqeeqat.mp3' },
+      { title: 'Pee Loon', file: './songs/Pee Loon.mp3' },
+      { title: 'Tu Hi Meri Shab Hai (From Gangster)', file: './songs/Tu Hi Meri Shab Hai (From Gangster).mp3' },
+      { title: 'Bheegey Hont Tere (From Murder)', file: './songs/Bheegey Hont Tere (From Murder).mp3' },
+      { title: 'Zara Sa (From Jannat)', file: './songs/Zara Sa (From Jannat).mp3' }
+    ];
+
+    let currentSongIdx = 0;
+    let musicPlaying = false;
+    let musicVolume = 0.7;
+
+    function stopAllMusic(silent = false) {
+      musicPlaying = false;
+      state.ambientOn = false;
+      const player = document.getElementById('localAudioPlayer');
+      if (player) {
+        player.pause();
+        player.currentTime = 0;
+      }
+      updateMusicUI();
+      updateProgressAndBadges();
+      if (!silent) showToast(state.lang === 'hi' ? 'Music band kar diya' : 'Music stopped');
+    }
+
+    function playOwnerSong(idx) {
+      if (!OWNER_SONGS[idx]) return;
+      currentSongIdx = idx;
+      const song = OWNER_SONGS[idx];
+      const player = document.getElementById('localAudioPlayer');
+      if (!player) return;
+      const targetSrc = './songs/' + encodeURIComponent(song.file.replace('./songs/', ''));
+      if (player.getAttribute('data-current-file') !== song.file) {
+        player.src = targetSrc;
+        player.setAttribute('data-current-file', song.file);
+      }
+      player.volume = musicVolume;
+      musicPlaying = true;
+      state.ambientOn = true;
+      updateMusicUI();
+      updateProgressAndBadges();
+      const playPromise = player.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          musicPlaying = false;
+          state.ambientOn = false;
+          updateMusicUI();
+          updateProgressAndBadges();
+          showToast(state.lang === 'hi'
+            ? `"${song.title}" load nahi hua — GitHub par songs/ folder mein MP3 upload karein.`
+            : `Could not load "${song.title}" — make sure the MP3 is uploaded in the songs/ folder.`);
+        });
+      }
+    }
+
+    function togglePlayPauseSong() {
+      const player = document.getElementById('localAudioPlayer');
+      if (!player) return;
+      if (musicPlaying) {
+        player.pause();
+        musicPlaying = false;
+        state.ambientOn = false;
+        updateMusicUI();
+        updateProgressAndBadges();
+      } else {
+        playOwnerSong(currentSongIdx >= 0 ? currentSongIdx : 0);
+      }
+    }
+
+    function renderOwnerSongsList() {
+      const listEl = document.getElementById('ownerSongsList');
+      if (!listEl) return;
+      listEl.innerHTML = OWNER_SONGS.map((s, idx) => {
+        const active = musicPlaying && currentSongIdx === idx;
+        const selected = currentSongIdx === idx;
+        return `<button type="button" data-owner-song-idx="${idx}" class="w-full px-3 py-2.5 rounded-xl border text-left text-xs flex items-center justify-between gap-2 transition ${active ? 'bg-fuchsia-500/25 border-fuchsia-400/50 text-white font-bold' : (selected ? 'bg-white/10 border-rose-400/35 text-white' : 'bg-white/[0.03] hover:bg-white/10 border-white/10 text-rose-100/85')}">
+          <span class="truncate">${idx + 1}. ${s.title}</span>
+          <span class="text-[10px] shrink-0 font-semibold ${active ? 'text-fuchsia-200' : 'text-rose-200/60'}">${active ? 'Playing' : 'Play'}</span>
+        </button>`;
+      }).join('');
+      listEl.querySelectorAll('[data-owner-song-idx]').forEach(btn => {
+        btn.addEventListener('click', () => playOwnerSong(Number(btn.dataset.ownerSongIdx)));
+      });
+    }
+
+    function updateMusicUI() {
+      const nowEl = document.getElementById('musicNowPlaying');
+      const ppLbl = document.getElementById('musicPlayPauseLabel');
+      if (nowEl) {
+        nowEl.textContent = (musicPlaying && OWNER_SONGS[currentSongIdx])
+          ? 'Playing: ' + OWNER_SONGS[currentSongIdx].title
+          : 'Not playing';
+      }
+      if (ppLbl) ppLbl.textContent = musicPlaying ? 'Pause' : 'Play';
+      renderOwnerSongsList();
+    }
+
+    function openMusicModal() {
+      updateMusicUI();
+      document.getElementById('musicModal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function bindMusicModal() {
+      const closeBtn = document.getElementById('closeMusicModalBtn');
+      if (closeBtn) closeBtn.addEventListener('click', () => document.getElementById('musicModal').classList.add('hidden'));
+      const modal = document.getElementById('musicModal');
+      if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+      const ppBtn = document.getElementById('musicPlayPauseBtn');
+      if (ppBtn) ppBtn.addEventListener('click', togglePlayPauseSong);
+
+      const stopBtn = document.getElementById('musicStopBtn');
+      if (stopBtn) stopBtn.addEventListener('click', () => stopAllMusic(false));
+
+      const prevBtn = document.getElementById('musicPrevBtn');
+      if (prevBtn) prevBtn.addEventListener('click', () => {
+        playOwnerSong((currentSongIdx - 1 + OWNER_SONGS.length) % OWNER_SONGS.length);
+      });
+
+      const nextBtn = document.getElementById('musicNextBtn');
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        playOwnerSong((currentSongIdx + 1) % OWNER_SONGS.length);
+      });
+
+      const volSlider = document.getElementById('musicVolumeSlider');
+      if (volSlider) volSlider.addEventListener('input', (e) => {
+        musicVolume = Number(e.target.value) / 100;
+        const pct = document.getElementById('musicVolPct');
+        if (pct) pct.textContent = e.target.value + '%';
+        const player = document.getElementById('localAudioPlayer');
+        if (player) player.volume = musicVolume;
+      });
+
+      const player = document.getElementById('localAudioPlayer');
+      if (player) {
+        player.addEventListener('ended', () => {
+          playOwnerSong((currentSongIdx + 1) % OWNER_SONGS.length);
+        });
+      }
+      renderOwnerSongsList();
+    }
+
     function showToast(msg) {
       const toast = document.getElementById('toast');
       const toastText = document.getElementById('toastText');
@@ -1904,38 +2186,18 @@
       const moodArt = document.getElementById('moodArtContainer');
       const moodArtSvg = document.getElementById('moodArtSvg');
       const iconWrap = document.getElementById('cardIconWrap');
-      const customPhotoWrap = document.getElementById('customPhotoWrap');
-      const customPhotoImg = document.getElementById('customPhotoImg');
       const glowTop = document.getElementById('moodGlowTop');
       const glowBottom = document.getElementById('moodGlowBottom');
-      const uploadBtn = document.getElementById('uploadPhotoBtn');
-      const uploadLabel = document.getElementById('uploadPhotoLabel');
 
-      glowTop.className = `pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full blur-3xl transition-colors duration-500 ${theme.glowTop}`;
-      glowBottom.className = `pointer-events-none absolute -bottom-20 -left-20 w-52 h-52 rounded-full blur-3xl transition-colors duration-500 ${theme.glowBottom}`;
+      if (glowTop) glowTop.className = `pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full blur-3xl transition-colors duration-500 ${theme.glowTop}`;
+      if (glowBottom) glowBottom.className = `pointer-events-none absolute -bottom-20 -left-20 w-52 h-52 rounded-full blur-3xl transition-colors duration-500 ${theme.glowBottom}`;
 
-      const savedPhoto = posId ? state.customPhotos[posId] : null;
-      if (posId) {
-        uploadBtn.classList.remove('hidden');
-        uploadLabel.textContent = savedPhoto
-          ? (state.lang === 'hi' ? 'Photo Badlo' : 'Change Photo')
-          : (state.lang === 'hi' ? 'Photo Lagao' : 'Add Photo');
-      } else {
-        uploadBtn.classList.add('hidden');
-      }
+      if (moodArt) moodArt.classList.remove('hidden');
+      if (banner) banner.style.background = theme.bg;
+      if (moodArtSvg) moodArtSvg.innerHTML = theme.svg;
 
-      if (savedPhoto) {
-        moodArt.classList.add('hidden');
-        customPhotoWrap.classList.remove('hidden');
-        customPhotoImg.src = savedPhoto;
-        banner.style.background = 'rgba(0,0,0,0.35)';
-      } else {
-        customPhotoWrap.classList.add('hidden');
-        customPhotoImg.src = '';
-        moodArt.classList.remove('hidden');
-        banner.style.background = theme.bg;
-        moodArtSvg.innerHTML = theme.svg;
-        const defaultPic = posId ? POSITION_PICTURES[posId] : null;
+      const defaultPic = posId ? POSITION_PICTURES[posId] : null;
+      if (iconWrap) {
         if (defaultPic) {
           iconWrap.className = 'relative z-10 px-4 py-2.5 rounded-2xl bg-white/95 border border-rose-200/60 flex items-center justify-center shadow-xl';
           iconWrap.innerHTML = `<img src="${defaultPic}" alt="Position illustration" class="h-28 w-auto max-w-[210px] object-contain rounded-lg" />`;
@@ -2084,19 +2346,30 @@
 
       const proLbl = document.getElementById('proHeaderLabel');
       const proBtn = document.getElementById('openProModalBtn');
+      const loginLbl = document.getElementById('loginHeaderLabel');
+      const loginBtn = document.getElementById('openLoginModalBtn');
       if (proLbl && proBtn) {
         if (state.planTier === 'premium') {
           proLbl.textContent = 'VIP ✓';
-          proBtn.className = 'px-2.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-xs font-extrabold text-emerald-200 transition flex items-center gap-1 whitespace-nowrap';
-        } else if (state.planTier === 'plus' || state.planTier === 'demo') {
+          proBtn.className = 'px-2 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-200 transition flex items-center gap-1 whitespace-nowrap';
+        } else if (state.planTier === 'plus') {
           proLbl.textContent = 'PLUS ✓';
-          proBtn.className = 'px-2.5 py-2 rounded-xl bg-rose-500/25 border border-rose-400/45 text-xs font-extrabold text-rose-100 transition flex items-center gap-1 whitespace-nowrap';
+          proBtn.className = 'px-2 py-1.5 rounded-xl bg-rose-500/25 border border-rose-400/45 text-[11px] font-extrabold text-rose-100 transition flex items-center gap-1 whitespace-nowrap';
         } else if (state.planTier === 'demo') {
           proLbl.textContent = 'DEMO ✓';
-          proBtn.className = 'px-2.5 py-2 rounded-xl bg-sky-500/25 border border-sky-400/45 text-xs font-extrabold text-sky-100 transition flex items-center gap-1 whitespace-nowrap';
+          proBtn.className = 'px-2 py-1.5 rounded-xl bg-sky-500/25 border border-sky-400/45 text-[11px] font-extrabold text-sky-100 transition flex items-center gap-1 whitespace-nowrap';
         } else {
-          proLbl.textContent = 'PRO';
-          proBtn.className = 'px-2.5 py-2 rounded-xl bg-gradient-to-r from-amber-500/25 to-rose-500/25 hover:from-amber-500/35 hover:to-rose-500/35 border border-amber-400/40 text-xs font-extrabold text-amber-200 transition flex items-center gap-1 whitespace-nowrap';
+          proLbl.textContent = 'Plans';
+          proBtn.className = 'px-2 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/25 to-rose-500/25 hover:from-amber-500/35 hover:to-rose-500/35 border border-amber-400/40 text-[11px] font-extrabold text-amber-200 transition flex items-center gap-1 whitespace-nowrap';
+        }
+      }
+      if (loginLbl && loginBtn) {
+        if (state.planTier !== 'free') {
+          loginLbl.textContent = state.memberName || 'Member';
+          loginBtn.className = 'px-2 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-100 transition flex items-center gap-1 whitespace-nowrap max-w-[96px]';
+        } else {
+          loginLbl.textContent = 'Login';
+          loginBtn.className = 'px-2 py-1.5 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 border border-fuchsia-400/40 text-[11px] font-extrabold text-fuchsia-100 transition flex items-center gap-1 whitespace-nowrap max-w-[96px]';
         }
       }
 
@@ -2111,15 +2384,15 @@
           bannerBtn.textContent = isHi ? '₹10 Demo / Plans →' : '₹10 Demo / Plans →';
           bannerBtn.classList.remove('hidden');
         } else if (state.planTier === 'demo') {
-          statusText.textContent = `DEMO · ${getSubscriptionDaysLeft()}d left · ${state.secretUsername}`;
+          statusText.textContent = `${state.memberName ? state.memberName + ' · ' : ''}DEMO (${getSubscriptionDaysLeft()}d left) · ${state.secretUsername}`;
           bannerBtn.textContent = 'Upgrade ₹49/₹99 →';
           bannerBtn.classList.remove('hidden');
         } else if (state.planTier === 'plus' || state.planTier === 'demo') {
-          statusText.textContent = `PLUS · ${getSubscriptionDaysLeft()}d left · ${state.secretUsername}`;
+          statusText.textContent = `${state.memberName ? state.memberName + ' · ' : ''}PLUS (${getSubscriptionDaysLeft()}d left) · ${state.secretUsername}`;
           bannerBtn.textContent = 'Upgrade ₹99 →';
           bannerBtn.classList.remove('hidden');
         } else {
-          statusText.textContent = `PREMIUM · ${getSubscriptionDaysLeft()}d left · ${state.secretUsername}`;
+          statusText.textContent = `${state.memberName ? state.memberName + ' · ' : ''}PREMIUM (${getSubscriptionDaysLeft()}d left) · ${state.secretUsername}`;
           bannerBtn.classList.add('hidden');
         }
       }
@@ -2643,39 +2916,7 @@
         document.getElementById('stepsChevron').style.transform = state.stepsExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
       });
 
-      // Local Photo Upload for Current Card
-      const cardPhotoInput = document.getElementById('cardPhotoInput');
-      document.getElementById('uploadPhotoBtn').addEventListener('click', () => {
-        if (!state.currentId) return;
-        cardPhotoInput.value = '';
-        cardPhotoInput.click();
-      });
-
-      cardPhotoInput.addEventListener('change', async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file || !state.currentId) return;
-        try {
-          const dataUrl = await compressImageFile(file);
-          state.customPhotos[state.currentId] = dataUrl;
-          persistState();
-          const pos = state.positions.find(p => p.id === state.currentId);
-          renderCard(pos, false);
-          showToast(state.lang === 'hi' ? 'Photo card par save ho gayi!' : 'Photo attached to this card!');
-        } catch (err) {
-          showToast('Could not read that image.');
-        }
-      });
-
-      document.getElementById('removePhotoBtn').addEventListener('click', () => {
-        if (!state.currentId) return;
-        delete state.customPhotos[state.currentId];
-        persistState();
-        const pos = state.positions.find(p => p.id === state.currentId);
-        renderCard(pos, false);
-        showToast(state.lang === 'hi' ? 'Photo hata di gayi' : 'Photo removed');
-      });
-
-      document.getElementById('ambientToggleBtn').addEventListener('click', toggleAmbientMusic);
+      document.getElementById('ambientToggleBtn').addEventListener('click', openMusicModal);
 
       document.getElementById('p1Badge').addEventListener('click', () => {
         if (state.roundLocked) return;
@@ -2940,8 +3181,7 @@
         const description = document.getElementById('customDesc').value.trim();
         const rawSteps = document.getElementById('customSteps').value.trim();
         const twist = document.getElementById('customTwist').value.trim() || 'Your own custom pick—enjoy!';
-        const photoInput = document.getElementById('customPhotoInput');
-        const photoFile = photoInput.files && photoInput.files[0];
+        const photoFile = null;
 
         if (!name || !description) return;
         const steps = rawSteps ? rawSteps.split('\n').map(s => s.trim()).filter(Boolean) : [];
@@ -2960,11 +3200,7 @@
           hiTwist: twist
         };
 
-        if (photoFile) {
-          try {
-            state.customPhotos[newId] = await compressImageFile(photoFile);
-          } catch (err) {}
-        }
+
 
         state.positions.push(newPos);
         state.currentId = newPos.id;
@@ -3080,9 +3316,22 @@
 
       document.getElementById('bannerUpgradeBtn').addEventListener('click', () => openProModal());
 
+      function openLoginModal() {
+        document.getElementById('proModal').classList.add('hidden');
+        document.getElementById('loginModal').classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+        const inp = document.getElementById('proCodeInput');
+        if (inp) setTimeout(() => inp.focus(), 60);
+      }
+
       document.getElementById('openProModalBtn').addEventListener('click', () => {
+        openProModal();
+      });
+
+      document.getElementById('openLoginModalBtn').addEventListener('click', () => {
         if (state.planTier !== 'free') {
           document.getElementById('memberPlanText').textContent = state.planTier === 'premium' ? 'PREMIUM (₹99/mo)' : (state.planTier === 'demo' ? 'DEMO (₹10 / 2 Days)' : 'PLUS (₹49/mo)');
+          const mnEl = document.getElementById('memberNameText'); if (mnEl) mnEl.textContent = state.memberName || 'Member';
           document.getElementById('memberUserText').textContent = state.secretUsername || 'MEMBER';
           const expEl = document.getElementById('memberExpiryText');
           if (expEl && state.subscriptionExpiresAt) {
@@ -3102,7 +3351,25 @@
           if (window.lucide) window.lucide.createIcons();
           return;
         }
+        openLoginModal();
+      });
+
+      document.getElementById('closeLoginModalBtn').addEventListener('click', () => {
+        document.getElementById('loginModal').classList.add('hidden');
+      });
+      document.getElementById('loginModal').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) e.currentTarget.classList.add('hidden');
+      });
+      document.getElementById('goToLoginFromPlansBtn').addEventListener('click', () => {
+        openLoginModal();
+      });
+      document.getElementById('goToPlansFromLoginBtn').addEventListener('click', () => {
+        document.getElementById('loginModal').classList.add('hidden');
         openProModal();
+      });
+      document.getElementById('switchFromMemberInfoBtn').addEventListener('click', () => {
+        document.getElementById('memberInfoModal').classList.add('hidden');
+        openLoginModal();
       });
 
       document.getElementById('closeMemberInfoBtn').addEventListener('click', () => {
@@ -3141,16 +3408,55 @@
           return;
         }
 
-        state.pendingTier = result.tier;
-        state.pendingCode = result.code;
-        state.pendingExpiresAt = result.expiresAt;
-        const username = state.secretUsername || generateSecretUsername(result.tier);
+        const username = result.loginId || state.secretUsername || generateSecretUsername(result.tier);
+        const mName = result.memberName || state.memberName || 'Member';
+        state.memberName = mName;
         state.secretUsername = username;
 
         document.getElementById('unlockedTierBadge').textContent = result.tier === 'premium'
           ? 'PREMIUM (₹99/mo) UNLOCKED'
           : (result.tier === 'demo' ? '2-DAY DEMO (₹10) UNLOCKED' : 'PLUS (₹49/mo) UNLOCKED');
+        const gNameEl = document.getElementById('generatedNameText');
+        if (gNameEl) gNameEl.textContent = mName;
         document.getElementById('generatedUsernameText').textContent = username;
+
+        const autoPinRow = document.getElementById('autoPinInfoRow');
+        const genPinEl = document.getElementById('generatedPinText');
+        const setupPinInput = document.getElementById('setupPinInput');
+
+        if (result.autoPin && /^[0-9]{4}$/.test(result.autoPin)) {
+          // Instant activation with admin-generated Name, Login ID & Auto PIN (saved immediately!)
+          state.planTier = result.tier;
+          state.subscriptionExpiresAt = result.expiresAt;
+          state.secretPin = result.autoPin;
+          state.sessionUnlocked = true;
+          if (!state.usedCodes.includes(result.code)) state.usedCodes.push(result.code);
+          state.pendingTier = null;
+          state.pendingCode = null;
+          state.pendingExpiresAt = null;
+          persistState();
+          updateProgressAndBadges();
+          renderCard(state.positions.find(p => p.id === state.currentId) || null, false);
+
+          if (autoPinRow) autoPinRow.classList.remove('hidden');
+          if (genPinEl) genPinEl.textContent = result.autoPin;
+          if (setupPinInput) {
+            setupPinInput.value = result.autoPin;
+            setupPinInput.parentElement.classList.add('hidden');
+          }
+        } else {
+          state.pendingTier = result.tier;
+          state.pendingCode = result.code;
+          state.pendingExpiresAt = result.expiresAt;
+          if (autoPinRow) autoPinRow.classList.add('hidden');
+          if (setupPinInput) {
+            setupPinInput.value = '';
+            setupPinInput.parentElement.classList.remove('hidden');
+          }
+        }
+
+        document.getElementById('loginModal').classList.add('hidden');
+        document.getElementById('proModal').classList.remove('hidden');
         document.getElementById('planSelectionView').classList.add('hidden');
         document.getElementById('accountSetupView').classList.remove('hidden');
         document.getElementById('proCodeInput').value = '';
@@ -3166,6 +3472,11 @@
 
       document.getElementById('pinSetupForm').addEventListener('submit', (e) => {
         e.preventDefault();
+        if (!state.pendingTier && state.planTier !== 'free' && state.secretPin) {
+          document.getElementById('proModal').classList.add('hidden');
+          showToast(state.lang === 'hi' ? `Welcome ${state.memberName || ''}! Account active hai.` : `Welcome ${state.memberName || ''}!`);
+          return;
+        }
         const pin = document.getElementById('setupPinInput').value.trim();
         if (!/^[0-9]{4}$/.test(pin)) {
           showToast(state.lang === 'hi' ? '4 digits ka PIN daalein (0-9).' : 'Please enter a valid 4-digit PIN.');
@@ -3207,6 +3518,14 @@
         }
       });
 
+      const swAccBtn = document.getElementById('switchAccountBtn');
+      if (swAccBtn) {
+        swAccBtn.addEventListener('click', () => {
+          document.getElementById('pinLockModal').classList.add('hidden');
+          openLoginModal();
+        });
+      }
+
       document.getElementById('proModal').addEventListener('click', (e) => {
         if (e.target === e.currentTarget && !document.getElementById('planSelectionView').classList.contains('hidden')) {
           e.currentTarget.classList.add('hidden');
@@ -3216,6 +3535,7 @@
 
     function showPinLockScreen() {
       document.getElementById('lockTierTag').textContent = state.planTier === 'premium' ? 'PREMIUM VIP' : (state.planTier === 'demo' ? 'DEMO MEMBER' : 'PLUS MEMBER');
+      const lnEl = document.getElementById('lockNameDisplay'); if (lnEl) lnEl.textContent = state.memberName ? `Welcome Back, ${state.memberName}` : 'Welcome Back';
       document.getElementById('lockUsernameDisplay').textContent = state.secretUsername;
       document.getElementById('pinLockModal').classList.remove('hidden');
       if (window.lucide) window.lucide.createIcons();
@@ -3226,6 +3546,7 @@
       state.strictMode = true;
       bindEvents();
       bindProAndAgeGate();
+      bindMusicModal();
       renderCard(null, false);
       renderTimer();
       updateProgressAndBadges();
