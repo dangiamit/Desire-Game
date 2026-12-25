@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
-    html, body {
+    html, body { -webkit-user-select: none; user-select: none;
       max-width: 100%;
       overflow-x: hidden;
     }
@@ -605,7 +605,7 @@
           <ul class="space-y-1 text-xs text-rose-100/90">
             <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i> All 24 Positions (+ Adventurous Deck)</li>
             <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i> Date Night Journey &amp; Reward Bonus Wheel</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i> Custom Cards &amp; Shareable Backup Export</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i> Custom Cards &amp; Unlimited Deck Control</li>
             <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i> Secret Unique Username + PIN Privacy Lock</li>
           </ul>
           <a id="premiumPayLink" href="https://superprofile.bio/vp/6b2c10e370c24c000788c150" target="_blank" rel="noopener noreferrer"
@@ -615,26 +615,35 @@
           </a>
         </div>
 
-        <!-- Switch to Dedicated Member Login -->
-        <div class="pt-2.5 border-t border-white/10 text-center space-y-2">
-          <p class="text-[11px] text-rose-200/75">Payment ho gaya hai aur Activation Code mil gaya hai?</p>
+        <!-- Activate Subscription Code (inside Plans Modal) -->
+        <div class="pt-3 border-t border-white/10 space-y-2">
+          <label for="proCodeInput" class="block text-[11px] font-bold text-rose-100/90">
+            Payment done? Activation Code yahan paste karke subscription activate karein:
+          </label>
+          <div class="flex gap-2">
+            <input id="proCodeInput" type="text" placeholder="Paste Activation Code (DGP-...)"
+              class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold uppercase text-white placeholder-rose-200/35 focus:outline-none focus:border-amber-400" />
+            <button id="verifyProCodeBtn" type="button"
+              class="px-4 py-2.5 rounded-xl bg-amber-500/30 hover:bg-amber-500/45 border border-amber-400/50 text-xs font-extrabold text-amber-100 transition shrink-0">
+              Activate
+            </button>
+          </div>
           <button id="goToLoginFromPlansBtn" type="button"
-            class="w-full py-2.5 px-4 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 border border-fuchsia-400/45 text-xs font-extrabold text-fuchsia-100 flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
-            <span>Already Subscribed? Open Member Login →</span>
+            class="w-full py-2 text-[11px] font-semibold text-fuchsia-200/85 hover:text-fuchsia-100 underline transition">
+            Pehle se activated hai? Account ID &amp; PIN / Password se Login karein →
           </button>
         </div>
       </div>
 
-      <!-- Step 2: Create Secret Unique Username & 4-Digit PIN (shown immediately after valid code) -->
+      <!-- Step 2: Subscription Activated! Show Account ID, Auto PIN + Set Custom Password -->
       <div id="accountSetupView" class="hidden space-y-4 text-center">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center">
-          <i data-lucide="key-round" class="w-7 h-7"></i>
+          <i data-lucide="check-circle-2" class="w-7 h-7"></i>
         </div>
         <div>
-          <span id="unlockedTierBadge" class="px-3 py-1 rounded-full bg-amber-500/25 border border-amber-400/40 text-[11px] font-extrabold text-amber-200 uppercase">PREMIUM UNLOCKED</span>
-          <h4 class="text-lg font-extrabold text-white mt-2">Your Secret Account</h4>
-          <p class="text-xs text-rose-200/75 mt-1">Yeh aapka unique secret username hai. Ise save rakhein aur unlock karne ke liye apna 4-digit PIN set karein.</p>
+          <span id="unlockedTierBadge" class="px-3 py-1 rounded-full bg-amber-500/25 border border-amber-400/40 text-[11px] font-extrabold text-amber-200 uppercase">SUBSCRIPTION ACTIVE</span>
+          <h4 class="text-lg font-extrabold text-white mt-2">Subscription Activated!</h4>
+          <p class="text-xs text-rose-200/75 mt-1">Apni Account ID aur PIN save rakhein. Aap chahein to abhi apna custom Password bhi set kar sakte hain.</p>
         </div>
 
         <div class="rounded-2xl bg-white/[0.05] border border-rose-300/25 p-3.5 space-y-2 text-left">
@@ -644,34 +653,39 @@
           </div>
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="text-[10px] uppercase tracking-wider text-rose-200/60 font-bold">Login ID</div>
+              <div class="text-[10px] uppercase tracking-wider text-rose-200/60 font-bold">Account ID (Login ID)</div>
               <div id="generatedUsernameText" class="text-base font-mono font-extrabold text-amber-200 tracking-wide">DG-VIP-000</div>
             </div>
             <button id="copyUsernameBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white flex items-center gap-1">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
             </button>
           </div>
-          <div id="autoPinInfoRow" class="hidden pt-1 border-t border-white/10 flex items-center justify-between text-xs">
-            <span class="text-rose-200/65">Your Auto-Generated PIN:</span>
+          <div id="autoPinInfoRow" class="hidden pt-1.5 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-rose-200/65">Auto-Generated PIN:</span>
             <strong id="generatedPinText" class="text-emerald-300 font-mono text-base tracking-widest">0000</strong>
           </div>
         </div>
 
-        <form id="pinSetupForm" class="space-y-3 text-left">
-          <div>
-            <label for="setupPinInput" class="block text-xs font-semibold text-rose-200/85 mb-1">Set 4-Digit Secret PIN</label>
-            <input id="setupPinInput" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="4 digits (e.g. 2580)"
-              class="w-full px-3.5 py-3 rounded-xl bg-white/5 border border-white/15 text-center text-lg font-extrabold tracking-[0.5em] text-white placeholder:tracking-normal placeholder:text-xs placeholder-rose-200/35 focus:outline-none focus:border-amber-400" />
+        <form id="pinSetupForm" class="space-y-2.5 text-left">
+          <div id="manualPinWrap" class="hidden">
+            <label for="setupPinInput" class="block text-xs font-semibold text-rose-200/85 mb-1">Set 4-Digit PIN</label>
+            <input id="setupPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits (e.g. 2580)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-center text-base font-extrabold tracking-[0.4em] text-white placeholder:tracking-normal placeholder:text-xs placeholder-rose-200/35 focus:outline-none focus:border-amber-400" />
           </div>
-          <button type="submit" class="spin-btn w-full py-3.5 rounded-2xl text-sm font-extrabold text-white">
-            Save Secret Account &amp; Start Playing
+          <div>
+            <label for="setupCustomPasswordInput" class="block text-xs font-semibold text-rose-200/85 mb-1">Set Your Password (Optional — min 4 chars)</label>
+            <input id="setupCustomPasswordInput" type="password" minlength="4" maxlength="32" placeholder="Apna pasand ka password rakhein..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold text-white placeholder-rose-200/35 focus:outline-none focus:border-emerald-400" />
+          </div>
+          <button type="submit" class="spin-btn w-full py-3 rounded-2xl text-sm font-extrabold text-white">
+            Save &amp; Start Playing
           </button>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- Dedicated Member Login Modal (Separate from Subscription Plans) -->
+  <!-- Dedicated Member Login Modal (Account ID + PIN / Password) -->
   <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="glass-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto space-y-4 border-fuchsia-400/40">
       <div class="flex items-center justify-between">
@@ -681,7 +695,7 @@
           </div>
           <div>
             <h3 class="text-base font-extrabold text-white leading-tight">Member Login</h3>
-            <p class="text-[11px] text-rose-200/75 font-medium">Activate your Pass Key or Sign in</p>
+            <p class="text-[11px] text-rose-200/75 font-medium">Account ID + PIN ya Password se login karein</p>
           </div>
         </div>
         <button id="closeLoginModalBtn" type="button" aria-label="Close" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-rose-200">
@@ -689,28 +703,55 @@
         </button>
       </div>
 
-      <!-- Activation Code Entry -->
-      <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-3">
+      <!-- View A: Account ID + PIN / Password Login Form -->
+      <form id="memberLoginForm" class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-3">
         <div>
-          <div class="text-xs font-extrabold text-white">Enter Activation Code</div>
-          <p class="text-[11px] text-rose-200/70 mt-0.5">Payment ke baad WhatsApp/Email par mila hua unique Activation Code (`DGP-...`) yahan paste karein. Ek baar login karne ke baad aapka Name, Login ID aur PIN save ho jayega.</p>
+          <label for="loginAccountIdInput" class="block text-[11px] font-bold text-rose-200/85 mb-1">Account ID (Login ID)</label>
+          <input id="loginAccountIdInput" type="text" required placeholder="e.g. DG-RAHUL-101"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-mono font-bold uppercase text-white placeholder-rose-200/35 focus:outline-none focus:border-fuchsia-400" />
+        </div>
+        <div>
+          <label for="loginSecretInput" class="block text-[11px] font-bold text-rose-200/85 mb-1">PIN or Password</label>
+          <input id="loginSecretInput" type="password" required maxlength="32" placeholder="4-digit PIN ya apna Password daalein"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold text-white placeholder-rose-200/35 focus:outline-none focus:border-fuchsia-400" />
+        </div>
+        <button type="submit" class="spin-btn w-full py-3 rounded-xl text-xs sm:text-sm font-extrabold text-white">
+          Login to Desire Game
+        </button>
+      </form>
+
+      <!-- View B: Set Your Custom Password (shown right after first PIN login or from Profile) -->
+      <form id="setPasswordForm" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-400/35 p-4 space-y-3">
+        <div>
+          <div class="text-sm font-extrabold text-white">Set Your Custom Password</div>
+          <p id="setPassAccountNote" class="text-[11px] text-emerald-100/80 mt-0.5">Ab aap apna koi bhi Password set kar sakte hain taaki future mein Account ID + Password se seedha login kar sakein.</p>
+        </div>
+        <div>
+          <label for="newPasswordInput" class="block text-[11px] font-bold text-rose-100/90 mb-1">New Password (min 4 characters)</label>
+          <input id="newPasswordInput" type="password" required minlength="4" maxlength="32" placeholder="Apna naya password daalein"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold text-white placeholder-rose-200/35 focus:outline-none focus:border-emerald-400" />
+        </div>
+        <div>
+          <label for="confirmPasswordInput" class="block text-[11px] font-bold text-rose-100/90 mb-1">Confirm Password</label>
+          <input id="confirmPasswordInput" type="password" required minlength="4" maxlength="32" placeholder="Password dubara daalein"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold text-white placeholder-rose-200/35 focus:outline-none focus:border-emerald-400" />
         </div>
         <div class="flex gap-2">
-          <input id="proCodeInput" type="text" placeholder="Paste Activation Code (DGP-...)"
-            class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold uppercase text-white placeholder-rose-200/35 focus:outline-none focus:border-fuchsia-400" />
-          <button id="verifyProCodeBtn" type="button"
-            class="px-4 py-2.5 rounded-xl bg-fuchsia-500/30 hover:bg-fuchsia-500/45 border border-fuchsia-400/50 text-xs font-extrabold text-white transition shrink-0">
-            Login
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-500/35 hover:bg-emerald-500/45 border border-emerald-400/50 text-xs font-extrabold text-white transition">
+            Save Password
+          </button>
+          <button id="skipSetPasswordBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-rose-200 transition">
+            Skip
           </button>
         </div>
-      </div>
+      </form>
 
-      <div class="pt-1 text-center space-y-2">
-        <p class="text-[11px] text-rose-200/65">Abhi tak subscription nahi liya?</p>
+      <div id="loginToPlansFooter" class="pt-1 text-center space-y-2">
+        <p class="text-[11px] text-rose-200/65">Pehli baar subscription activate karna hai ya naya plan lena hai?</p>
         <button id="goToPlansFromLoginBtn" type="button"
           class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-xs font-extrabold text-amber-200 flex items-center justify-center gap-1.5 transition">
           <i data-lucide="crown" class="w-3.5 h-3.5"></i>
-          <span>View Subscription Plans (₹10 / ₹49 / ₹99) →</span>
+          <span>Plans &amp; Activate Subscription Code →</span>
         </button>
       </div>
     </div>
@@ -728,8 +769,8 @@
         <p class="text-xs text-rose-200/75 mt-0.5">Login ID: <strong id="lockUsernameDisplay" class="text-amber-200 font-mono"></strong></p>
       </div>
       <form id="pinUnlockForm" class="space-y-3">
-        <input id="unlockPinInput" type="password" inputmode="numeric" maxlength="4" required placeholder="Enter your 4-digit PIN"
-          class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-center text-xl font-extrabold tracking-[0.5em] text-white placeholder:tracking-normal placeholder:text-xs placeholder-rose-200/35 focus:outline-none focus:border-amber-400" />
+        <input id="unlockPinInput" type="password" maxlength="32" required placeholder="Enter PIN or Password"
+          class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-center text-base font-extrabold tracking-widest text-white placeholder:tracking-normal placeholder:text-xs placeholder-rose-200/35 focus:outline-none focus:border-amber-400" />
         <button type="submit" class="spin-btn w-full py-3 rounded-2xl text-sm font-extrabold text-white">
           Login to Desire Game
         </button>
@@ -754,12 +795,13 @@
         <div class="flex justify-between"><span class="text-rose-200/65">Name:</span><strong id="memberNameText" class="text-white"></strong></div>
         <div class="flex justify-between"><span class="text-rose-200/65">Login ID:</span><strong id="memberUserText" class="text-amber-200 font-mono"></strong></div>
         <div class="flex justify-between"><span class="text-rose-200/65">Valid Till:</span><strong id="memberExpiryText" class="text-rose-200">30 days</strong></div>
-        <div class="flex justify-between"><span class="text-rose-200/65">PIN Protection:</span><strong class="text-emerald-300">Active</strong></div>
+        <div class="flex justify-between"><span class="text-rose-200/65">Login Security:</span><strong id="memberPassStatusText" class="text-emerald-300">PIN Active</strong></div>
       </div>
       <div class="grid grid-cols-2 gap-2">
+        <button id="changePasswordBtn" type="button" class="py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-bold text-emerald-100 col-span-2">Set / Change Password</button>
         <button id="upgradeFromPlusBtn" type="button" class="hidden py-2.5 rounded-xl bg-amber-500/25 border border-amber-400/40 text-xs font-bold text-amber-100">Upgrade Plan</button>
-        <button id="lockNowBtn" type="button" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white col-span-2">Lock App Now</button>
-        <button id="switchFromMemberInfoBtn" type="button" class="py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-rose-200/80 col-span-2">New Code / Switch Account</button>
+        <button id="lockNowBtn" type="button" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white col-span-2">Logout / Lock App</button>
+        <button id="switchFromMemberInfoBtn" type="button" class="py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-rose-200/80 col-span-2">Switch Account / Login</button>
       </div>
     </div>
   </div>
@@ -893,7 +935,7 @@
     </div>
   </div>
 
-  <!-- Share & Backup Modal -->
+  <!-- Share Official Link Modal (No File Download / No Export) -->
   <div id="shareModal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="glass-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5">
       <div class="flex items-center justify-between mb-3">
@@ -901,59 +943,32 @@
           <div class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center">
             <i data-lucide="share-2" class="w-4 h-4"></i>
           </div>
-          <h3 class="text-base font-bold text-white">Share with Partner</h3>
+          <h3 class="text-base font-bold text-white">Share Desire Game</h3>
         </div>
         <button id="closeShareModalBtn" type="button" aria-label="Close" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-rose-200">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <p id="shareSummaryText" class="text-xs text-rose-200/75 mb-4 leading-relaxed">
-        Apne saved photos aur custom cards ko ek single shareable file mein pack karo—jise bhejoge, uske phone par bhi sab seedha dikhega.
+      <p class="text-xs text-rose-200/80 mb-4 leading-relaxed">
+        Apne partner ya doston ke saath Desire Game ka official link share karein:
       </p>
 
       <div class="space-y-2.5">
-        <button id="downloadSharedHtmlBtn" type="button"
+        <button id="shareWhatsappLinkBtn" type="button"
           class="spin-btn w-full py-3.5 px-4 rounded-2xl text-sm font-bold text-white flex items-center justify-center gap-2">
-          <i data-lucide="download" class="w-4 h-4"></i>
-          <span>Download Shareable App (.html)</span>
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Share Link on WhatsApp</span>
         </button>
-        <p class="text-[11px] text-rose-200/60 text-center px-2">
-          Yeh .html file WhatsApp/Telegram par bhej do—open karte hi aapki saari photos aur custom cards dikhenge.
-        </p>
-
-        <div class="pt-2 border-t border-white/10 grid grid-cols-2 gap-2.5">
-          <button id="exportJsonBtn" type="button"
-            class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-rose-100 flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-            <span>Export Backup</span>
-          </button>
-          <button id="importJsonBtn" type="button"
-            class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-rose-100 flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="file-up" class="w-3.5 h-3.5"></i>
-            <span>Import Backup</span>
-          </button>
-          <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
-        </div>
-
-        <div class="pt-2 border-t border-white/10 space-y-2">
-          <button id="copyBackupCodeBtn" type="button"
-            class="w-full py-2.5 px-3 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 border border-fuchsia-400/30 text-xs font-bold text-fuchsia-100 flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>Copy Backup Text (WhatsApp Share)</span>
-          </button>
-          <div class="flex gap-1.5">
-            <input id="pasteBackupInput" type="text" placeholder="Paste backup text here..."
-              class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white placeholder-rose-200/40 focus:outline-none focus:border-rose-400" />
-            <button id="applyBackupCodeBtn" type="button"
-              class="px-3 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-400/35 text-xs font-bold text-rose-100 shrink-0 transition">
-              Load
-            </button>
-          </div>
-        </div>
+        <button id="copyAppLinkBtn" type="button"
+          class="w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-rose-100 flex items-center justify-center gap-2 transition">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Copy Official App Link</span>
+        </button>
       </div>
     </div>
   </div>
+
 
   <script id="embedded-deck-data" type="application/json">{}</script>
 
@@ -1736,6 +1751,8 @@
       memberName: '',
       secretUsername: '',
       secretPin: '',
+      memberPassword: '',
+      savedAccounts: {},
       usedCodes: [],
       pendingTier: null,
       pendingCode: null,
@@ -1784,6 +1801,8 @@
       if (typeof parsed.memberName === 'string') state.memberName = parsed.memberName;
       if (typeof parsed.secretUsername === 'string') state.secretUsername = parsed.secretUsername;
       if (typeof parsed.secretPin === 'string') state.secretPin = parsed.secretPin;
+      if (typeof parsed.memberPassword === 'string') state.memberPassword = parsed.memberPassword;
+      if (parsed.savedAccounts && typeof parsed.savedAccounts === 'object') state.savedAccounts = parsed.savedAccounts;
       if (Array.isArray(parsed.usedCodes)) state.usedCodes = parsed.usedCodes;
       if (typeof parsed.ageConfirmed === 'boolean') state.ageConfirmed = parsed.ageConfirmed;
     }
@@ -1812,6 +1831,8 @@
         memberName: state.memberName,
         secretUsername: state.secretUsername,
         secretPin: state.secretPin,
+        memberPassword: state.memberPassword,
+        savedAccounts: state.savedAccounts,
         usedCodes: state.usedCodes,
         ageConfirmed: state.ageConfirmed
       };
@@ -2364,7 +2385,7 @@
         }
       }
       if (loginLbl && loginBtn) {
-        if (state.planTier !== 'free') {
+        if (state.planTier !== 'free' && state.sessionUnlocked) {
           loginLbl.textContent = state.memberName || 'Member';
           loginBtn.className = 'px-2 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-100 transition flex items-center gap-1 whitespace-nowrap max-w-[96px]';
         } else {
@@ -2830,18 +2851,6 @@
       if (window.lucide) window.lucide.createIcons();
     }
 
-    function updateShareSummary() {
-      const defaultIds = new Set(DEFAULT_POSITIONS.map(p => p.id));
-      const customCount = state.positions.filter(p => !defaultIds.has(p.id)).length;
-      const photoCount = Object.keys(state.customPhotos).length;
-      const el = document.getElementById('shareSummaryText');
-      if (state.lang === 'hi') {
-        el.textContent = `Abhi ${photoCount} saved photo(s) aur ${customCount} custom card(s) ready hain. Shareable .html file download karke bhej do—open karte hi sab dikhega.`;
-      } else {
-        el.textContent = `Currently ${photoCount} saved photo(s) and ${customCount} custom card(s) ready. Download the shareable .html file and send it—everything appears automatically when opened.`;
-      }
-    }
-
     function copyTextSafe(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
@@ -2877,25 +2886,6 @@
       } catch (e) {
         showToast('Direct download blocked here — use Copy Backup Text or the chat download chip!');
       }
-    }
-
-    function downloadShareableHtml() {
-      const payload = getSerializablePayload();
-      payload.playedIds = [];
-      payload.historyIds = [];
-      const safeJson = JSON.stringify(payload).replace(/<\//g, '<\\/');
-
-      const clone = document.documentElement.cloneNode(true);
-      ['shareModal', 'historyModal', 'addModal', 'wheelModal', 'playersModal', 'winnerModal', 'roundResultModal'].forEach(id => {
-        const modal = clone.querySelector('#' + id);
-        if (modal) modal.classList.add('hidden');
-      });
-      const dataScript = clone.querySelector('#embedded-deck-data');
-      if (dataScript) dataScript.textContent = safeJson;
-
-      const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
-      downloadBlobFile('velvet-spin-shared.html', fullHtml, 'text/html;charset=utf-8');
-      showToast(state.lang === 'hi' ? 'Shareable app download ho gaya! Ab bhej do.' : 'Shareable app downloaded! Ready to send.');
     }
 
     function bindEvents() {
@@ -3212,74 +3202,33 @@
         showToast(`Added "${name}" to your deck!`);
       });
 
-      // Share & Backup Modal
+      // Share Official Link Modal (No file downloads or exports)
+      const OFFICIAL_APP_URL = 'https://dangiamit.github.io/Desire-Game/';
       document.getElementById('openShareModalBtn').addEventListener('click', () => {
-        updateShareSummary();
         document.getElementById('shareModal').classList.remove('hidden');
         if (window.lucide) window.lucide.createIcons();
       });
       document.getElementById('closeShareModalBtn').addEventListener('click', () => {
         document.getElementById('shareModal').classList.add('hidden');
       });
-      document.getElementById('downloadSharedHtmlBtn').addEventListener('click', downloadShareableHtml);
-
-      document.getElementById('copyBackupCodeBtn').addEventListener('click', () => {
-        const payload = getSerializablePayload();
-        const encoded = JSON.stringify(payload);
-        copyTextSafe(encoded).then(() => {
-          showToast(state.lang === 'hi' ? 'Backup text copy ho gaya! WhatsApp par paste karke bhej do.' : 'Backup text copied! Paste and share it.');
+      document.getElementById('copyAppLinkBtn').addEventListener('click', () => {
+        copyTextSafe(OFFICIAL_APP_URL).then(() => {
+          showToast(state.lang === 'hi' ? 'App link copy ho gaya!' : 'Official link copied!');
         });
       });
+      document.getElementById('shareWhatsappLinkBtn').addEventListener('click', () => {
+        const msg = encodeURIComponent('Desire Game try karo (18+ Couples Game): ' + OFFICIAL_APP_URL);
+        window.open('https://wa.me/?text=' + msg, '_blank', 'noopener,noreferrer');
+      });
 
-      document.getElementById('applyBackupCodeBtn').addEventListener('click', () => {
-        const inp = document.getElementById('pasteBackupInput');
-        const txt = inp.value.trim();
-        if (!txt) return;
-        try {
-          const parsed = JSON.parse(txt);
-          applyParsedDeckData(parsed, true);
-          persistState();
-          const pos = state.positions.find(p => p.id === state.currentId) || null;
-          renderCard(pos, false);
-          updateProgressAndBadges();
-          updateShareSummary();
-          inp.value = '';
-          showToast(state.lang === 'hi' ? 'Backup load ho gaya!' : 'Backup loaded!');
-        } catch (err) {
-          showToast(state.lang === 'hi' ? 'Sahi backup text paste karein.' : 'Invalid backup text.');
+      // Basic anti-copy deterrence (block right-click & Ctrl+S / Ctrl+U on page)
+      document.addEventListener('contextmenu', (e) => {
+        if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+      });
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && ['s', 'u'].includes((e.key || '').toLowerCase())) {
+          e.preventDefault();
         }
-      });
-
-      document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const json = JSON.stringify(getSerializablePayload(), null, 2);
-        downloadBlobFile('velvet-spin-backup.json', json, 'application/json');
-        showToast(state.lang === 'hi' ? 'Backup file download ho gayi!' : 'Backup file exported!');
-      });
-
-      const importJsonInput = document.getElementById('importJsonInput');
-      document.getElementById('importJsonBtn').addEventListener('click', () => {
-        importJsonInput.value = '';
-        importJsonInput.click();
-      });
-      importJsonInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            applyParsedDeckData(parsed, true);
-            persistState();
-            const pos = state.positions.find(p => p.id === state.currentId) || null;
-            renderCard(pos, false);
-            updateProgressAndBadges();
-            updateShareSummary();
-            showToast(state.lang === 'hi' ? 'Backup import ho gaya!' : 'Backup imported!');
-          } catch (err) {
-            showToast('Invalid backup file.');
-          }
-        };
-        reader.readAsText(file);
       });
 
       ['historyModal', 'addModal', 'shareModal', 'wheelModal', 'playersModal', 'winnerModal'].forEach(modalId => {
@@ -3316,12 +3265,46 @@
 
       document.getElementById('bannerUpgradeBtn').addEventListener('click', () => openProModal());
 
-      function openLoginModal() {
+      function syncCurrentAccountToRegistry() {
+        if (!state.secretUsername || state.planTier === 'free') return;
+        const key = state.secretUsername.trim().toUpperCase();
+        state.savedAccounts[key] = {
+          accountId: key,
+          name: state.memberName || 'Member',
+          planTier: state.planTier,
+          expiresAt: state.subscriptionExpiresAt,
+          pin: state.secretPin || '',
+          password: state.memberPassword || ''
+        };
+      }
+
+      function openLoginModal(mode = 'login') {
         document.getElementById('proModal').classList.add('hidden');
+        const loginForm = document.getElementById('memberLoginForm');
+        const setPassForm = document.getElementById('setPasswordForm');
+        const footer = document.getElementById('loginToPlansFooter');
+        if (mode === 'setPassword') {
+          loginForm.classList.add('hidden');
+          setPassForm.classList.remove('hidden');
+          if (footer) footer.classList.add('hidden');
+          const note = document.getElementById('setPassAccountNote');
+          if (note) note.textContent = `Account ID: ${state.secretUsername} — Apna custom Password set karein taaki future mein Account ID + Password se seedha login kar sakein.`;
+          document.getElementById('newPasswordInput').value = '';
+          document.getElementById('confirmPasswordInput').value = '';
+        } else {
+          loginForm.classList.remove('hidden');
+          setPassForm.classList.add('hidden');
+          if (footer) footer.classList.remove('hidden');
+          const idIn = document.getElementById('loginAccountIdInput');
+          const secIn = document.getElementById('loginSecretInput');
+          if (idIn) {
+            const knownIds = Object.keys(state.savedAccounts || {});
+            idIn.value = state.secretUsername || knownIds[knownIds.length - 1] || '';
+          }
+          if (secIn) secIn.value = '';
+        }
         document.getElementById('loginModal').classList.remove('hidden');
         if (window.lucide) window.lucide.createIcons();
-        const inp = document.getElementById('proCodeInput');
-        if (inp) setTimeout(() => inp.focus(), 60);
       }
 
       document.getElementById('openProModalBtn').addEventListener('click', () => {
@@ -3329,10 +3312,12 @@
       });
 
       document.getElementById('openLoginModalBtn').addEventListener('click', () => {
-        if (state.planTier !== 'free') {
+        if (state.planTier !== 'free' && state.sessionUnlocked) {
           document.getElementById('memberPlanText').textContent = state.planTier === 'premium' ? 'PREMIUM (₹99/mo)' : (state.planTier === 'demo' ? 'DEMO (₹10 / 2 Days)' : 'PLUS (₹49/mo)');
           const mnEl = document.getElementById('memberNameText'); if (mnEl) mnEl.textContent = state.memberName || 'Member';
           document.getElementById('memberUserText').textContent = state.secretUsername || 'MEMBER';
+          const passEl = document.getElementById('memberPassStatusText');
+          if (passEl) passEl.textContent = state.memberPassword ? 'Custom Password + PIN' : 'Auto PIN (Set Password)';
           const expEl = document.getElementById('memberExpiryText');
           if (expEl && state.subscriptionExpiresAt) {
             const dStr = new Date(state.subscriptionExpiresAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
@@ -3351,7 +3336,7 @@
           if (window.lucide) window.lucide.createIcons();
           return;
         }
-        openLoginModal();
+        openLoginModal('login');
       });
 
       document.getElementById('closeLoginModalBtn').addEventListener('click', () => {
@@ -3361,15 +3346,105 @@
         if (e.target === e.currentTarget) e.currentTarget.classList.add('hidden');
       });
       document.getElementById('goToLoginFromPlansBtn').addEventListener('click', () => {
-        openLoginModal();
+        openLoginModal('login');
       });
       document.getElementById('goToPlansFromLoginBtn').addEventListener('click', () => {
         document.getElementById('loginModal').classList.add('hidden');
         openProModal();
+        setTimeout(() => {
+          const ci = document.getElementById('proCodeInput');
+          if (ci) ci.focus();
+        }, 80);
       });
       document.getElementById('switchFromMemberInfoBtn').addEventListener('click', () => {
         document.getElementById('memberInfoModal').classList.add('hidden');
-        openLoginModal();
+        openLoginModal('login');
+      });
+      document.getElementById('changePasswordBtn').addEventListener('click', () => {
+        document.getElementById('memberInfoModal').classList.add('hidden');
+        openLoginModal('setPassword');
+      });
+
+      // Member Login with Account ID + PIN or Password
+      document.getElementById('memberLoginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const enteredId = document.getElementById('loginAccountIdInput').value.trim().toUpperCase();
+        const enteredSecret = document.getElementById('loginSecretInput').value.trim();
+
+        // Sync current state into registry just in case
+        syncCurrentAccountToRegistry();
+        const acc = state.savedAccounts[enteredId];
+
+        if (!acc) {
+          playBuzzerTone();
+          showToast(state.lang === 'hi'
+            ? 'Account ID nahi mila! Pehli baar hai to Plans → Activate Code par activation code daalein.'
+            : 'Account ID not found on this device. First time? Go to Plans → Activate Code.');
+          return;
+        }
+        if (acc.expiresAt && Date.now() > acc.expiresAt) {
+          playBuzzerTone();
+          showToast(state.lang === 'hi'
+            ? 'Is Account ka subscription expire ho chuka hai! Naya plan subscribe karein.'
+            : 'This subscription has expired! Please renew your plan.');
+          return;
+        }
+        const matchedPassword = acc.password && enteredSecret === acc.password;
+        const matchedPin = acc.pin && enteredSecret === acc.pin;
+        if (!matchedPassword && !matchedPin) {
+          playBuzzerTone();
+          showToast(state.lang === 'hi' ? 'Galat PIN ya Password! Dobara try karein.' : 'Wrong PIN or Password! Try again.');
+          return;
+        }
+
+        // Restore active member session
+        state.memberName = acc.name;
+        state.secretUsername = acc.accountId;
+        state.planTier = acc.planTier;
+        state.subscriptionExpiresAt = acc.expiresAt;
+        state.secretPin = acc.pin;
+        state.memberPassword = acc.password || '';
+        state.sessionUnlocked = true;
+        persistState();
+        updateProgressAndBadges();
+        renderCard(state.positions.find(p => p.id === state.currentId) || null, false);
+        playRevealChime();
+
+        // If logged in with PIN and no custom password set yet, offer Set Password right away!
+        if (!state.memberPassword) {
+          openLoginModal('setPassword');
+          showToast(state.lang === 'hi' ? `Welcome ${state.memberName}! Ab apna Password set kar sakte hain.` : `Welcome ${state.memberName}! You can set a Password now.`);
+        } else {
+          document.getElementById('loginModal').classList.add('hidden');
+          showToast(state.lang === 'hi' ? `Welcome back, ${state.memberName}!` : `Welcome back, ${state.memberName}!`);
+        }
+      });
+
+      // Save Custom Password (after PIN login or from Profile)
+      document.getElementById('setPasswordForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p1 = document.getElementById('newPasswordInput').value.trim();
+        const p2 = document.getElementById('confirmPasswordInput').value.trim();
+        if (p1.length < 4) {
+          showToast(state.lang === 'hi' ? 'Password kam se kam 4 characters ka rakhein.' : 'Password must be at least 4 characters.');
+          return;
+        }
+        if (p1 !== p2) {
+          playBuzzerTone();
+          showToast(state.lang === 'hi' ? 'Dono password match nahi kar rahe!' : 'Passwords do not match!');
+          return;
+        }
+        state.memberPassword = p1;
+        syncCurrentAccountToRegistry();
+        persistState();
+        document.getElementById('loginModal').classList.add('hidden');
+        playRevealChime();
+        showToast(state.lang === 'hi' ? 'Password save ho gaya! Ab Account ID + Password se login kar sakte hain.' : 'Password saved! You can now log in with Account ID + Password.');
+      });
+
+      document.getElementById('skipSetPasswordBtn').addEventListener('click', () => {
+        document.getElementById('loginModal').classList.add('hidden');
+        showToast(state.lang === 'hi' ? `Welcome ${state.memberName || ''}!` : `Welcome ${state.memberName || ''}!`);
       });
 
       document.getElementById('closeMemberInfoBtn').addEventListener('click', () => {
@@ -3377,12 +3452,15 @@
       });
       document.getElementById('upgradeFromPlusBtn').addEventListener('click', () => {
         document.getElementById('memberInfoModal').classList.add('hidden');
-        openProModal('Upgrade from PLUS to Desire Game PREMIUM (₹99/mo) for all 24 cards & Journey mode!');
+        openProModal('Upgrade to Desire Game PREMIUM (₹99/mo) for all 24 cards & Journey mode!');
       });
       document.getElementById('lockNowBtn').addEventListener('click', () => {
         document.getElementById('memberInfoModal').classList.add('hidden');
+        syncCurrentAccountToRegistry();
         state.sessionUnlocked = false;
-        showPinLockScreen();
+        persistState();
+        updateProgressAndBadges();
+        openLoginModal('login');
       });
 
       document.getElementById('closeProModalBtn').addEventListener('click', () => {
@@ -3394,64 +3472,67 @@
         const result = validateUniqueUnlockCode(raw);
         if (!result) {
           playBuzzerTone();
-          showToast(state.lang === 'hi' ? 'Invalid code! Sahi unique code daalein (VSD-..., VSP-... ya VSM-...)' : 'Invalid unlock code. Check your WhatsApp/Email receipt.');
+          showToast(state.lang === 'hi' ? 'Invalid code! Sahi Activation Code daalein (DGP-...)' : 'Invalid activation code. Check your WhatsApp/Email receipt.');
           return;
         }
         if (result.expired) {
           playBuzzerTone();
-          showToast(state.lang === 'hi' ? 'Yeh code expire ho chuka hai! Naya subscription lein.' : 'This unlock code has expired! Please renew.');
+          showToast(state.lang === 'hi' ? 'Yeh code expire ho chuka hai! Naya subscription lein.' : 'This activation code has expired! Please renew.');
           return;
         }
         if (state.usedCodes.includes(result.code)) {
           playBuzzerTone();
-          showToast(state.lang === 'hi' ? 'Yeh code pehle hi use ho chuka hai!' : 'This code has already been redeemed.');
+          showToast(state.lang === 'hi' ? 'Yeh code pehle hi activate ho chuka hai! Login button se Account ID & PIN daalein.' : 'Already activated! Use the Login button with your Account ID & PIN.');
           return;
         }
 
-        const username = result.loginId || state.secretUsername || generateSecretUsername(result.tier);
+        const username = (result.loginId || state.secretUsername || generateSecretUsername(result.tier)).toUpperCase();
         const mName = result.memberName || state.memberName || 'Member';
         state.memberName = mName;
         state.secretUsername = username;
 
         document.getElementById('unlockedTierBadge').textContent = result.tier === 'premium'
-          ? 'PREMIUM (₹99/mo) UNLOCKED'
-          : (result.tier === 'demo' ? '2-DAY DEMO (₹10) UNLOCKED' : 'PLUS (₹49/mo) UNLOCKED');
+          ? 'PREMIUM (₹99/mo) ACTIVE'
+          : (result.tier === 'demo' ? '2-DAY DEMO (₹10) ACTIVE' : 'PLUS (₹49/mo) ACTIVE');
         const gNameEl = document.getElementById('generatedNameText');
         if (gNameEl) gNameEl.textContent = mName;
         document.getElementById('generatedUsernameText').textContent = username;
 
         const autoPinRow = document.getElementById('autoPinInfoRow');
         const genPinEl = document.getElementById('generatedPinText');
+        const manualPinWrap = document.getElementById('manualPinWrap');
         const setupPinInput = document.getElementById('setupPinInput');
+        const customPassIn = document.getElementById('setupCustomPasswordInput');
+        if (customPassIn) customPassIn.value = '';
 
         if (result.autoPin && /^[0-9]{4}$/.test(result.autoPin)) {
-          // Instant activation with admin-generated Name, Login ID & Auto PIN (saved immediately!)
           state.planTier = result.tier;
           state.subscriptionExpiresAt = result.expiresAt;
           state.secretPin = result.autoPin;
+          state.memberPassword = '';
           state.sessionUnlocked = true;
           if (!state.usedCodes.includes(result.code)) state.usedCodes.push(result.code);
           state.pendingTier = null;
           state.pendingCode = null;
           state.pendingExpiresAt = null;
+          syncCurrentAccountToRegistry();
           persistState();
           updateProgressAndBadges();
           renderCard(state.positions.find(p => p.id === state.currentId) || null, false);
 
           if (autoPinRow) autoPinRow.classList.remove('hidden');
           if (genPinEl) genPinEl.textContent = result.autoPin;
-          if (setupPinInput) {
-            setupPinInput.value = result.autoPin;
-            setupPinInput.parentElement.classList.add('hidden');
-          }
+          if (manualPinWrap) manualPinWrap.classList.add('hidden');
+          if (setupPinInput) setupPinInput.required = false;
         } else {
           state.pendingTier = result.tier;
           state.pendingCode = result.code;
           state.pendingExpiresAt = result.expiresAt;
           if (autoPinRow) autoPinRow.classList.add('hidden');
+          if (manualPinWrap) manualPinWrap.classList.remove('hidden');
           if (setupPinInput) {
             setupPinInput.value = '';
-            setupPinInput.parentElement.classList.remove('hidden');
+            setupPinInput.required = true;
           }
         }
 
@@ -3466,55 +3547,70 @@
 
       document.getElementById('copyUsernameBtn').addEventListener('click', () => {
         copyTextSafe(state.secretUsername).then(() => {
-          showToast(state.lang === 'hi' ? 'Secret Username copy ho gaya!' : 'Secret Username copied!');
+          showToast(state.lang === 'hi' ? 'Account ID copy ho gaya!' : 'Account ID copied!');
         });
       });
 
       document.getElementById('pinSetupForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        if (!state.pendingTier && state.planTier !== 'free' && state.secretPin) {
-          document.getElementById('proModal').classList.add('hidden');
-          showToast(state.lang === 'hi' ? `Welcome ${state.memberName || ''}! Account active hai.` : `Welcome ${state.memberName || ''}!`);
+        const customPass = (document.getElementById('setupCustomPasswordInput')?.value || '').trim();
+        if (customPass && customPass.length < 4) {
+          showToast(state.lang === 'hi' ? 'Password kam se kam 4 characters ka rakhein (ya khali chhod dein).' : 'Password must be at least 4 characters (or leave blank).');
           return;
         }
-        const pin = document.getElementById('setupPinInput').value.trim();
-        if (!/^[0-9]{4}$/.test(pin)) {
-          showToast(state.lang === 'hi' ? '4 digits ka PIN daalein (0-9).' : 'Please enter a valid 4-digit PIN.');
-          return;
+        if (state.pendingTier) {
+          const pin = document.getElementById('setupPinInput').value.trim();
+          if (!/^[0-9]{4}$/.test(pin)) {
+            showToast(state.lang === 'hi' ? '4 digits ka PIN daalein (0-9).' : 'Please enter a valid 4-digit PIN.');
+            return;
+          }
+          state.planTier = state.pendingTier;
+          state.subscriptionExpiresAt = state.pendingExpiresAt || (Date.now() + (state.planTier === 'demo' ? DEMO_DAYS : SUBSCRIPTION_DAYS) * 24 * 60 * 60 * 1000);
+          state.pendingExpiresAt = null;
+          if (state.pendingCode && !state.usedCodes.includes(state.pendingCode)) {
+            state.usedCodes.push(state.pendingCode);
+          }
+          state.secretPin = pin;
+          state.pendingTier = null;
+          state.pendingCode = null;
         }
-        state.planTier = state.pendingTier || 'plus';
-        state.subscriptionExpiresAt = state.pendingExpiresAt || (Date.now() + (state.planTier === 'demo' ? DEMO_DAYS : SUBSCRIPTION_DAYS) * 24 * 60 * 60 * 1000);
-        state.pendingExpiresAt = null;
-        if (state.pendingCode && !state.usedCodes.includes(state.pendingCode)) {
-          state.usedCodes.push(state.pendingCode);
+        if (customPass) {
+          state.memberPassword = customPass;
         }
-        state.secretPin = pin;
         state.sessionUnlocked = true;
-        state.pendingTier = null;
-        state.pendingCode = null;
+        syncCurrentAccountToRegistry();
         persistState();
 
-        document.getElementById('setupPinInput').value = '';
         document.getElementById('proModal').classList.add('hidden');
         updateProgressAndBadges();
         renderCard(state.positions.find(p => p.id === state.currentId) || null, false);
         playRevealChime();
-        showToast(state.lang === 'hi' ? `Account Ready! Secret ID: ${state.secretUsername}` : `Account Ready! ID: ${state.secretUsername}`);
+        showToast(customPass
+          ? (state.lang === 'hi' ? `Welcome ${state.memberName}! Account ID & Password save ho gaya.` : `Welcome ${state.memberName}! Password saved.`)
+          : (state.lang === 'hi' ? `Welcome ${state.memberName}! Account active hai.` : `Welcome ${state.memberName}! Account active.`));
       });
 
       document.getElementById('pinUnlockForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const entered = document.getElementById('unlockPinInput').value.trim();
-        if (entered === state.secretPin) {
+        const validPass = state.memberPassword && entered === state.memberPassword;
+        const validPin = state.secretPin && entered === state.secretPin;
+        if (validPass || validPin) {
           state.sessionUnlocked = true;
           document.getElementById('unlockPinInput').value = '';
           document.getElementById('pinLockModal').classList.add('hidden');
+          updateProgressAndBadges();
           playRevealChime();
-          showToast(state.lang === 'hi' ? 'Account unlocked!' : 'Account unlocked!');
+          if (!state.memberPassword) {
+            openLoginModal('setPassword');
+            showToast(state.lang === 'hi' ? 'Account unlocked! Chahein to ab apna Password set kar lein.' : 'Unlocked! You can set a Password now.');
+          } else {
+            showToast(state.lang === 'hi' ? `Welcome back, ${state.memberName || ''}!` : 'Account unlocked!');
+          }
         } else {
           playBuzzerTone();
           document.getElementById('unlockPinInput').value = '';
-          showToast(state.lang === 'hi' ? 'Galat PIN! Dobara try karein.' : 'Wrong PIN! Try again.');
+          showToast(state.lang === 'hi' ? 'Galat PIN ya Password! Dobara try karein.' : 'Wrong PIN or Password! Try again.');
         }
       });
 
@@ -3522,7 +3618,7 @@
       if (swAccBtn) {
         swAccBtn.addEventListener('click', () => {
           document.getElementById('pinLockModal').classList.add('hidden');
-          openLoginModal();
+          openLoginModal('login');
         });
       }
 
