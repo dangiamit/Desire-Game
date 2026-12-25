@@ -1,4 +1,4 @@
-const CACHE_NAME = 'desire-game-v14';
+const CACHE_NAME = 'desire-game-v15';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
@@ -17,7 +17,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   // Never intercept MP3 / audio or Range requests (Android Chrome streaming fix)
-  if (e.request.headers.get('range') || /\.(mp3|m4a|wav|ogg)(\?|$)/i.test(e.request.url)) {
+  if (e.request.headers.get('range') || /\.(mp3|m4a|wav|ogg|aac)(\?|$)/i.test(e.request.url) || e.request.url.includes('api.github.com') || e.request.url.includes('raw.githubusercontent.com')) {
     return;
   }
   e.respondWith(
