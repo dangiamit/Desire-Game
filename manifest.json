@@ -1,0 +1,18 @@
+{
+  "name": "Desire Game \u2014 Couples' Intimate Position Game",
+  "short_name": "Desire Game",
+  "description": "Fun couples' random position & date-night game with Hinglish/English guides, timer, and bonus wheel.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#140b14",
+  "theme_color": "#140b14",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
